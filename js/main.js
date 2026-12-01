@@ -59,6 +59,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // --- Menu Mobile Responsivo ---
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.getElementById('nav-links');
+
+    if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+            mobileMenuBtn.innerHTML = isOpen ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('is-open')) {
+                    navLinks.classList.remove('is-open');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    mobileMenuBtn.setAttribute('aria-label', 'Abrir menu de navegação');
+                    mobileMenuBtn.innerHTML = '<i data-lucide="menu"></i>';
+                    if (window.lucide) {
+                        window.lucide.createIcons();
+                    }
+                }
+            });
+        });
+    }
+
     // --- Suporte a ícones e interações gerais ---
     if (window.lucide) {
         window.lucide.createIcons();

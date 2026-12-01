@@ -1,1 +1,4 @@
 *.md
+!README.md
+.vscode/
+post_linkedin.html
