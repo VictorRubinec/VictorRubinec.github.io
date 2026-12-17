@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="studio-kustom" data-density="compact">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balela por Assinatura: Resumo Executivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <style>
+/* ==========================================================================
+   Knowledge OS — Design System v3 (Editorial Swiss-Tech)
+   Tokens Fundamentais: Tipografia, Neutros Zinc, Semântica, Espaçamento
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    /* Tipografia */
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Escala Tipográfica */
+    --text-2xs: 0.6875rem;   /* 11px */
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.8125rem;    /* 13px */
+    --text-base: 0.9375rem;  /* 15px */
+    --text-lead: 1.0625rem;  /* 17px */
+    --text-h4: 1rem;         /* 16px */
+    --text-h3: 1.1875rem;    /* 19px */
+    --text-h2: 1.4375rem;    /* 23px */
+    --text-h1: 2rem;         /* 32px */
+
+    /* Altura de Linha */
+    --leading-tight: 1.2;
+    --leading-snug: 1.35;
+    --leading-normal: 1.6;
+    --leading-relaxed: 1.7;
+
+    /* Paleta Neutra (Zinc Editorial) */
+    --surface-page: #ffffff;
+    --surface-subtle: #fafafa;
+    --surface-muted: #f4f4f5;
+    --surface-elevated: #ffffff;
+    --surface-code: #09090b;
+
+    --ink-primary: #09090b;
+    --ink-secondary: #3f3f46;
+    --ink-muted: #71717a;
+    --ink-subtle: #a1a1aa;
+    --ink-inverse: #fafafa;
+
+    --border-subtle: #e4e4e7;
+    --border-strong: #d4d4d8;
+
+    /* Cores Semânticas */
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+    --info-text: #075985;
+    --info-dot: #0284c7;
+
+    --success-bg: #f0fdf4;
+    --success-border: #bbf7d0;
+    --success-text: #166534;
+    --success-dot: #16a34a;
+
+    --warning-bg: #fffbeb;
+    --warning-border: #fde68a;
+    --warning-text: #92400e;
+    --warning-dot: #d97706;
+
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --danger-text: #991b1b;
+    --danger-dot: #dc2626;
+
+    /* Raios */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* Sombras Sutis */
+    --shadow-xs: 0 1px 2px 0 rgba(9, 9, 11, 0.04);
+    --shadow-sm: 0 1px 3px 0 rgba(9, 9, 11, 0.06), 0 1px 2px -1px rgba(9, 9, 11, 0.04);
+
+    /* Espaçamento e Ritmo Editorial (Densidade Padrão) */
+    --space-section: 2.5rem;
+    --space-block: 1.25rem;
+    --space-gap: 1rem;
+    --pad-card: 1.125rem;
+    --pad-cell-y: 0.625rem;
+    --pad-cell-x: 0.875rem;
+    --page-max-width: 920px;
+    --page-pad-x: 2.5rem;
+    --page-pad-y: 2.75rem;
+  }
+
+  /* Modo Compacto: Maior densidade informacional para tabelas e checklists */
+  [data-density="compact"] {
+    --text-base: 0.875rem;
+    --text-lead: 0.9375rem;
+    --text-h2: 1.25rem;
+    --text-h1: 1.75rem;
+    --space-section: 1.75rem;
+    --space-block: 0.875rem;
+    --space-gap: 0.75rem;
+    --pad-card: 0.875rem;
+    --pad-cell-y: 0.4375rem;
+    --pad-cell-x: 0.625rem;
+  }
+
+  /* Modo Executivo: Respiro editorial amplo para diretoria e clientes */
+  [data-density="executive"] {
+    --text-base: 0.96875rem;
+    --text-lead: 1.125rem;
+    --text-h2: 1.5625rem;
+    --text-h1: 2.25rem;
+    --space-section: 3rem;
+    --space-block: 1.5rem;
+    --space-gap: 1.25rem;
+    --pad-card: 1.375rem;
+    --pad-cell-y: 0.75rem;
+    --pad-cell-x: 1rem;
+  }
+}
+
+/* ==========================================================================
+   Knowledge OS — Design System v3
+   Temas Multi-Marca via Custom Properties ([data-theme])
+   ========================================================================== */
+
+@layer tokens {
+  :root,
+  [data-theme="knowledge-os"] {
+    --brand-accent: #2563eb;
+    --brand-accent-soft: #eff6ff;
+    --brand-accent-border: #bfdbfe;
+    --brand-accent-ink: #1d4ed8;
+    --brand-name: "Knowledge OS";
+  }
+
+  [data-theme="join4"] {
+    --brand-accent: #0369a1;
+    --brand-accent-soft: #f0f9ff;
+    --brand-accent-border: #bae6fd;
+    --brand-accent-ink: #075985;
+    --brand-name: "Join4";
+  }
+
+  [data-theme="triade"] {
+    --brand-accent: #0f766e;
+    --brand-accent-soft: #f0fdfa;
+    --brand-accent-border: #99f6e4;
+    --brand-accent-ink: #115e59;
+    --brand-name: "Tríade";
+  }
+
+  [data-theme="atlantica"] {
+    --brand-accent: #1e3a8a;
+    --brand-accent-soft: #eef2ff;
+    --brand-accent-border: #c7d2fe;
+    --brand-accent-ink: #1e3a8a;
+    --brand-name: "Atlântica";
+  }
+
+  [data-theme="studio-kustom"] {
+    --brand-accent: #7c3aed;
+    --brand-accent-soft: #f5f3ff;
+    --brand-accent-border: #ddd6fe;
+    --brand-accent-ink: #6d28d9;
+    --brand-name: "Studio Kustom";
+  }
+
+  [data-theme="rpg"] {
+    --brand-accent: #b91c1c;
+    --brand-accent-soft: #fef2f2;
+    --brand-accent-border: #fecaca;
+    --brand-accent-ink: #991b1b;
+    --brand-name: "Sistema Ordem 2";
+  }
+}
+
+/* ==========================================================================
+   Knowledge OS — Design System v3
+   Layout Editorial, Tipografia Base e Primitivas de Grid
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--ink-primary);
+    background-color: var(--surface-page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--ink-primary);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+    letter-spacing: -0.02em;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    letter-spacing: -0.015em;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  h4 {
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    margin-top: 1.125rem;
+    margin-bottom: 0.375rem;
+  }
+
+  p {
+    margin: 0 0 0.875rem 0;
+    color: var(--ink-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  ul, ol {
+    margin: 0 0 0.875rem 0;
+    padding-left: 1.375rem;
+    color: var(--ink-secondary);
+  }
+
+  li {
+    margin-bottom: 0.35rem;
+    line-height: var(--leading-normal);
+  }
+
+  a {
+    color: var(--brand-accent-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--brand-accent-border);
+    text-underline-offset: 3px;
+    font-weight: 500;
+  }
+
+  a:hover {
+    color: var(--brand-accent);
+    text-decoration-color: var(--brand-accent);
+  }
+
+  code, pre, kbd {
+    font-family: var(--font-mono);
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+    margin: var(--space-block) 0;
+  }
+
+  ::selection {
+    background-color: var(--brand-accent);
+    color: #ffffff;
+  }
+}
+
+@layer layout {
+  .ds-page {
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--page-pad-y) var(--page-pad-x);
+  }
+
+  .ds-section {
+    margin-top: var(--space-section);
+  }
+
+  .ds-section:first-child {
+    margin-top: 0;
+  }
+
+  .ds-lead {
+    font-size: var(--text-lead);
+    line-height: var(--leading-normal);
+    color: var(--ink-secondary);
+    font-weight: 400;
+  }
+
+  .ds-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .ds-kicker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-full);
+    background-color: var(--brand-accent);
+    flex-shrink: 0;
+  }
+
+  .ds-subsection-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin: 1.5rem 0 0.75rem 0;
+  }
+
+  /* Primitivas de Grid e Composição */
+  .ds-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-gap);
+  }
+
+  .ds-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-gap);
+  }
+
+  .ds-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-gap);
+  }
+
+  .ds-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-gap);
+  }
+
+  .ds-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Alinhamento Tabular para Métricas e Valores Financeiros */
+  .ds-num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ds-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ds-muted {
+    color: var(--ink-muted);
+  }
+
+  .ds-mono {
+    font-family: var(--font-mono);
+  }
+
+  .ds-footer {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 768px) {
+    .ds-page {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .ds-grid-2,
+    .ds-grid-3,
+    .ds-grid-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+/* ==========================================================================
+   Knowledge OS — Design System v3
+   Componentes Atômicos: Átomos, Moléculas, Organismos e Showroom Toolbar
+   ========================================================================== */
+
+@layer components {
+  /* ------------------------------------------------------------------------
+     ÁTOMOS
+     ------------------------------------------------------------------------ */
+
+  /* Ícones SVG estilo Lucide */
+  .ds-icon {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ds-icon-lg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Badges Semânticos */
+  .ds-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.5625rem;
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-muted);
+    color: var(--ink-secondary);
+  }
+
+  .ds-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .ds-badge--neutral {
+    background-color: var(--surface-muted);
+    border-color: var(--border-subtle);
+    color: var(--ink-secondary);
+  }
+  .ds-badge--neutral .ds-badge-dot { background-color: var(--ink-muted); }
+
+  .ds-badge--accent {
+    background-color: var(--brand-accent-soft);
+    border-color: var(--brand-accent-border);
+    color: var(--brand-accent-ink);
+  }
+  .ds-badge--accent .ds-badge-dot { background-color: var(--brand-accent); }
+
+  .ds-badge--info {
+    background-color: var(--info-bg);
+    border-color: var(--info-border);
+    color: var(--info-text);
+  }
+  .ds-badge--info .ds-badge-dot { background-color: var(--info-dot); }
+
+  .ds-badge--success {
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
+  .ds-badge--success .ds-badge-dot { background-color: var(--success-dot); }
+
+  .ds-badge--warning {
+    background-color: var(--warning-bg);
+    border-color: var(--warning-border);
+    color: var(--warning-text);
+  }
+  .ds-badge--warning .ds-badge-dot { background-color: var(--warning-dot); }
+
+  .ds-badge--danger {
+    background-color: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+  .ds-badge--danger .ds-badge-dot { background-color: var(--danger-dot); }
+
+  /* Tags de Contexto */
+  .ds-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--ink-secondary);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Deltas de Variação */
+  .ds-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ds-delta--up { color: var(--success-text); }
+  .ds-delta--down { color: var(--danger-text); }
+  .ds-delta--flat { color: var(--ink-muted); }
+
+  /* Barra de Progresso */
+  .ds-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 96px;
+  }
+
+  .ds-progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--surface-muted);
+    overflow: hidden;
+  }
+
+  .ds-progress-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background-color: var(--brand-accent);
+  }
+
+  .ds-progress-fill--success { background-color: var(--success-dot); }
+  .ds-progress-fill--warning { background-color: var(--warning-dot); }
+  .ds-progress-fill--danger { background-color: var(--danger-dot); }
+
+  .ds-progress-label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+    min-width: 2.25rem;
+    text-align: right;
+  }
+
+  /* Owner / Responsável */
+  .ds-owner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--ink-primary);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .ds-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: var(--radius-full);
+    background-color: var(--brand-accent-soft);
+    border: 1px solid var(--brand-accent-border);
+    color: var(--brand-accent-ink);
+    font-size: 0.625rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+  }
+
+  /* Checklist sem hacks de position: absolute */
+  .ds-checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ds-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .ds-check-box {
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ds-check-box--done {
+    background-color: var(--success-dot);
+    color: #ffffff;
+  }
+
+  .ds-check-box--todo {
+    background-color: var(--surface-page);
+    border: 1.5px solid var(--border-strong);
+  }
+
+  .ds-check--done .ds-check-text {
+    color: var(--ink-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--border-strong);
+  }
+
+  /* Código Inline & Teclas */
+  .ds-code-inline {
+    background-color: var(--surface-muted);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-subtle);
+    padding: 0.1rem 0.35rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.84em;
+    font-weight: 500;
+  }
+
+  .ds-kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.4rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Divisores */
+  .ds-divider {
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+    margin: var(--space-block) 0;
+  }
+
+  .ds-divider-labeled {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: var(--space-block) 0;
+    color: var(--ink-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ds-divider-labeled::before,
+  .ds-divider-labeled::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-subtle);
+  }
+
+  /* ------------------------------------------------------------------------
+     MOLÉCULAS
+     ------------------------------------------------------------------------ */
+
+  /* Card Base */
+  .ds-card {
+    background-color: var(--surface-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--pad-card);
+    box-shadow: var(--shadow-xs);
+  }
+
+  /* KPI Card */
+  .ds-kpi {
+    background-color: var(--surface-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--pad-card);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.625rem;
+  }
+
+  .ds-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .ds-kpi-label {
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .ds-kpi-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .ds-kpi-value {
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ds-kpi-spark {
+    width: 64px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .ds-kpi-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--surface-muted);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  /* Callout Editorial */
+  .ds-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-subtle);
+    margin: var(--space-block) 0;
+  }
+
+  .ds-callout-icon {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .ds-callout-body {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+
+  .ds-callout-title {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.125rem;
+  }
+
+  .ds-callout--info {
+    background-color: var(--info-bg);
+    border-color: var(--info-border);
+    color: var(--info-text);
+  }
+  .ds-callout--success {
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success-text);
+  }
+  .ds-callout--warning {
+    background-color: var(--warning-bg);
+    border-color: var(--warning-border);
+    color: var(--warning-text);
+  }
+  .ds-callout--danger {
+    background-color: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  /* Faixa de Metadados (Meta Strip) */
+  .ds-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 0;
+    margin-top: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .ds-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-right: 0.75rem;
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  .ds-meta-item:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .ds-meta-label {
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .ds-meta-value {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Caixa de Decisão (ADR / Reunião) */
+  .ds-decision {
+    border: 1px solid var(--brand-accent-border);
+    background-color: var(--surface-page);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .ds-decision-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+    background-color: var(--brand-accent-soft);
+    border-bottom: 1px solid var(--brand-accent-border);
+  }
+
+  .ds-decision-title {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--brand-accent-ink);
+  }
+
+  .ds-decision-body {
+    padding: 0.875rem 1rem;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+  }
+
+  .ds-decision-rationale {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border-subtle);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .ds-decision-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    background-color: var(--surface-subtle);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  /* Grid Chave-Valor */
+  .ds-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .ds-kv-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .ds-kv-item:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .ds-kv-item:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+
+  .ds-kv-key {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .ds-kv-val {
+    color: var(--ink-primary);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  /* Stat Bar Inline */
+  .ds-stat-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    gap: 1rem;
+  }
+
+  .ds-stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .ds-stat-val {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ds-stat-lbl {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  /* Bloco de Código */
+  .ds-code-block {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid #27272a;
+    background-color: var(--surface-code);
+    margin: var(--space-block) 0;
+  }
+
+  .ds-code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.875rem;
+    background-color: #18181b;
+    border-bottom: 1px solid #27272a;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: #a1a1aa;
+  }
+
+  .ds-code-pre {
+    margin: 0;
+    padding: 0.875rem 1rem;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: #f4f4f5;
+  }
+
+  /* ------------------------------------------------------------------------
+     ORGANISMOS
+     ------------------------------------------------------------------------ */
+
+  /* Cabeçalho Editorial */
+  .ds-header-editorial {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .ds-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .ds-header-editorial h1 {
+    margin-bottom: 0.625rem;
+  }
+
+  /* Cabeçalho Executivo / Cliente */
+  .ds-header-executive {
+    border: 1px solid var(--border-subtle);
+    border-top: 4px solid var(--brand-accent);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    background-color: var(--surface-page);
+    margin-bottom: 1.75rem;
+  }
+
+  .ds-header-executive h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .ds-header-executive .ds-meta-strip {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  /* Tabelas Corporativas Blindadas */
+  .ds-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    margin: var(--space-block) 0;
+  }
+
+  .ds-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    text-align: left;
+    margin: 0;
+  }
+
+  .ds-table thead th {
+    background-color: var(--surface-subtle);
+    color: var(--ink-muted);
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: var(--pad-cell-y) var(--pad-cell-x);
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: nowrap;
+  }
+
+  .ds-table thead th.ds-num {
+    text-align: right;
+  }
+
+  .ds-table tbody td {
+    padding: var(--pad-cell-y) var(--pad-cell-x);
+    border-bottom: 1px solid var(--surface-muted);
+    color: var(--ink-secondary);
+    vertical-align: middle;
+  }
+
+  .ds-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ds-table tbody tr:hover td {
+    background-color: var(--surface-subtle);
+  }
+
+  .ds-table-title {
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .ds-table-sub {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    margin-top: 0.125rem;
+  }
+
+  /* Comparison Grid */
+  .ds-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-gap);
+  }
+
+  .ds-comparison-col {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--surface-page);
+  }
+
+  .ds-comparison-col--highlight {
+    border-color: var(--brand-accent-border);
+  }
+
+  .ds-comparison-head {
+    padding: 0.75rem 1rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-subtle);
+    background-color: var(--surface-subtle);
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .ds-comparison-col--highlight .ds-comparison-head {
+    background-color: var(--brand-accent-soft);
+    border-bottom-color: var(--brand-accent-border);
+    color: var(--brand-accent-ink);
+  }
+
+  .ds-comparison-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.875rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+  }
+
+  .ds-comparison-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  /* Gráficos SVG & Barra Empilhada */
+  .ds-chart-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--pad-card);
+    background-color: var(--surface-page);
+  }
+
+  .ds-chart-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .ds-chart-title {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--ink-primary);
+  }
+
+  .ds-chart-sub {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .ds-bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .ds-bar-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 56px;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-xs);
+  }
+
+  .ds-bar-label {
+    color: var(--ink-secondary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ds-bar-svg {
+    width: 100%;
+    height: 10px;
+    display: block;
+  }
+
+  .ds-bar-value {
+    font-weight: 700;
+    color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .ds-stacked-bar {
+    display: flex;
+    height: 14px;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    background-color: var(--surface-muted);
+    gap: 2px;
+  }
+
+  .ds-stacked-seg {
+    height: 100%;
+  }
+
+  .ds-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+  }
+
+  .ds-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .ds-legend-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Timeline Editorial */
+  .ds-timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ds-timeline-item {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 1.25rem;
+    position: relative;
+    padding-bottom: 1.25rem;
+  }
+
+  .ds-timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .ds-timeline-date {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    padding-top: 2px;
+  }
+
+  .ds-timeline-content {
+    position: relative;
+    padding-left: 1.25rem;
+    border-left: 1.5px solid var(--border-subtle);
+  }
+
+  .ds-timeline-item:last-child .ds-timeline-content {
+    border-left-color: transparent;
+  }
+
+  .ds-timeline-dot {
+    position: absolute;
+    left: -5.5px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background-color: var(--brand-accent);
+    border: 2px solid var(--surface-page);
+    box-shadow: 0 0 0 1.5px var(--brand-accent);
+  }
+
+  .ds-timeline-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.25rem;
+  }
+
+  .ds-timeline-title {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .ds-timeline-desc {
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+    margin: 0;
+  }
+
+  /* Figura de Diagrama */
+  .ds-diagram-figure {
+    margin: var(--space-block) 0;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--surface-page);
+  }
+
+  .ds-diagram-canvas {
+    padding: 1.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    background-color: var(--surface-subtle);
+    background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  .ds-diagram-caption {
+    padding: 0.625rem 1rem;
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--surface-page);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .ds-diagram-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border-subtle);
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ds-diagram-legend {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border-subtle);
+    background-color: var(--surface-page);
+  }
+
+  .ds-diagram-legend-title {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .ds-diagram-legend-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem 0.625rem;
+  }
+
+  .ds-diagram-legend-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3125rem 0.5rem;
+    border-radius: 6px;
+    background-color: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    min-width: 0;
+  }
+
+  .ds-diagram-legend-pill span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Rodapé de Aprovação / Sign-off */
+  .ds-signoff {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--pad-card);
+    background-color: var(--surface-subtle);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .ds-signoff-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .ds-signoff-role {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .ds-signoff-name {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .ds-signoff-meta {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  /* ------------------------------------------------------------------------
+     SHOWROOM TOOLBAR & SWATCHES (Apenas para visualização interativa)
+     ------------------------------------------------------------------------ */
+  .showroom-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.625rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .showroom-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .showroom-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .showroom-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--text-xs);
+  }
+
+  .showroom-nav a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .showroom-nav a:hover {
+    color: var(--ink-primary);
+  }
+
+  .showroom-select {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-primary);
+    background-color: var(--surface-page);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.3125rem 0.5rem;
+    cursor: pointer;
+  }
+
+  .showroom-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--brand-accent);
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 0.375rem 0.75rem;
+    cursor: pointer;
+  }
+
+  .showroom-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  .showroom-swatch {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--surface-page);
+  }
+
+  .showroom-swatch-color {
+    height: 36px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .showroom-swatch-info {
+    padding: 0.375rem 0.5rem;
+    font-size: var(--text-2xs);
+    line-height: 1.35;
+  }
+
+  .showroom-swatch-name {
+    display: block;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .showroom-swatch-token {
+    display: block;
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+  }
+
+  .showroom-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .showroom-icon-tile {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0.625rem 0.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: var(--text-2xs);
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+    background-color: var(--surface-subtle);
+  }
+
+  /* Galeria de Imagens */
+  .ds-gallery {
+    display: grid;
+    gap: 0.75rem;
+    margin: var(--space-block) 0;
+  }
+
+  .ds-gallery--1 {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-gallery--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-gallery--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ds-gallery--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ds-gallery-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--surface-subtle);
+    margin: 0;
+  }
+
+  .ds-gallery-frame {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+
+  .ds-gallery-frame--auto {
+    height: auto;
+    background: transparent;
+  }
+
+  .ds-gallery-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .ds-gallery-img--cover {
+    object-fit: cover;
+  }
+
+  .ds-gallery-img--contain {
+    object-fit: contain;
+    padding: 0.375rem;
+  }
+
+  .ds-gallery-frame--auto .ds-gallery-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    padding: 0;
+  }
+
+  .ds-gallery-caption {
+    padding: 0.45rem 0.625rem;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border-subtle);
+    background: var(--surface-card, #ffffff);
+    line-height: 1.35;
+  }
+
+  /* Cartões de Links */
+  .ds-link-cards {
+    display: grid;
+    gap: 0.75rem;
+    margin: var(--space-block) 0;
+  }
+
+  .ds-link-cards--1 {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-link-cards--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-link-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--brand-accent);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 0.875rem;
+    background: var(--surface-page, #ffffff);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .ds-link-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .ds-link-card-icon {
+    color: var(--brand-accent);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .ds-link-card-title {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--ink-primary);
+  }
+
+  .ds-link-card-desc {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  .ds-link-card-url {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--brand-accent);
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .ds-link-card-creds {
+    margin-top: 0.15rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-subtle);
+    font-size: var(--text-2xs);
+    color: var(--ink-primary);
+  }
+
+  .ds-link-card-creds-lbl {
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .ds-link-card-creds code {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+  }
+
+  @media screen and (max-width: 768px) {
+    .ds-gallery--2,
+    .ds-gallery--3,
+    .ds-gallery--4,
+    .ds-link-cards--2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .ds-meta-strip,
+    .ds-kv-grid,
+    .ds-stat-bar,
+    .ds-comparison,
+    .ds-signoff {
+      grid-template-columns: 1fr;
+    }
+
+    .ds-meta-item {
+      border-right: 0;
+      padding-right: 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ds-meta-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .ds-kv-item {
+      border-right: 0;
+    }
+
+    .ds-kv-item:nth-last-child(-n+2) {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ds-kv-item:last-child {
+      border-bottom: 0;
+    }
+
+    .ds-timeline-item {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+
+    .ds-timeline-date {
+      text-align: left;
+    }
+
+    .showroom-swatch-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .showroom-icon-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ds-diagram-legend-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+/* ==========================================================================
+   Knowledge OS — Design System v3
+   Regras de Impressão A4 e Prevenção de Quebras
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: var(--ink-primary) !important;
+    font-size: 9.5pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .ds-page {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Evitar títulos órfãos */
+  h1, h2, h3, h4,
+  .ds-subsection-label,
+  .ds-header-editorial,
+  .ds-header-executive {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* Correção Crítica: Tabelas podem quebrar entre páginas mantendo cabeçalho repetido */
+  .ds-table-wrap {
+    overflow: visible !important;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .ds-table {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .ds-table thead {
+    display: table-header-group;
+  }
+
+  .ds-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Blocos atômicos curtos não quebram ao meio */
+  .ds-kpi,
+  .ds-callout,
+  .ds-decision,
+  .ds-kv-grid,
+  .ds-stat-bar,
+  .ds-code-block,
+  .ds-comparison-col,
+  .ds-chart-card,
+  .ds-timeline-item,
+  .ds-diagram-figure,
+  .ds-signoff,
+  .avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Links limpos para papel */
+  a {
+    text-decoration: none;
+    color: var(--brand-accent-ink);
+  }
+
+  .page-break {
+    break-before: always;
+    page-break-before: always;
+  }
+}
+
+
+/* Proteção ativa injetada pelo motor PDF v3 */
+@media print {
+  .ds-keep-with-next {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .ds-allow-break {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+  }
+  .ds-diagram-canvas svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <main class="ds-page">
+    <header class="ds-header-editorial"><div class="ds-header-top"><span class="ds-kicker"><span class="ds-kicker-dot"></span><span>Resumo Pré-Reunião • Balela</span></span></div><h1>Balela por Assinatura: Resumo Executivo</h1><p class="ds-lead">Contexto do projeto, histórico já construído para o canal e a proposta de levar as cartas colecionáveis das gravações presenciais para fãs do Brasil inteiro, com tecnologia, produção e operação prontas.</p><div class="ds-meta-strip"><div class="ds-meta-item"><span class="ds-meta-label">Autor</span><span class="ds-meta-value">Victor Rubinec</span></div><div class="ds-meta-item"><span class="ds-meta-label">Frentes</span><span class="ds-meta-value">Programação (Plataforma Própria) + Produção (Studio Kustom)</span></div></div></header>
+    <div class="ds-cluster" style="margin-bottom: 0.75rem;"><span class="ds-tag">Balela</span><span class="ds-tag">Cartas Colecionáveis</span><span class="ds-tag">Studio Kustom</span><span class="ds-tag">Plataforma de Assinaturas</span></div>
+    <section class="ds-section"><h2>1. Quem está por trás e evolução recente</h2>
+<p>Acompanho o canal, sou apaixonado por jogos de cartas, TCG, Magic e RPG, e venho construindo projetos inspirados no Balela há algum tempo. A ideia deste documento é te dar um contexto completo de como duas frentes que eu já opero no dia a dia se juntam para tirar esse projeto do papel sem gerar trabalho para vocês.</p>
+<p>Desde a última vez em que entreguei as cartas para os membros nas gravações, continuei evoluindo e estruturando a minha loja, a Studio Kustom, que já está em operação há cerca de quatro a cinco meses. Nela eu produzo cartas personalizadas, pôsteres, bottons, canecas e outros itens colecionáveis. Nesse período, a qualidade de impressão, corte e acabamento das cartas evoluiu bastante, e eu cheguei inclusive a desenvolver uma versão nova das cartas do Balela com padrão bem mais profissional.</p>
+<div class="ds-grid-2"><div class="ds-card"><div style="color: var(--brand-accent); margin-bottom: 0.5rem;"><svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div><h4 style="margin-top: 0; margin-bottom: 0.375rem;">Programação e Plataforma Própria</h4><p style="font-size: var(--text-sm); margin: 0;">Sou desenvolvedor de sistemas, sites e automações, e criei uma plataforma própria desenvolvida para operar clubes de assinatura, com gestão de assinantes, controle de estoque, pagamentos e entregas de ponta a ponta.</p></div><div class="ds-card"><div style="color: var(--brand-accent); margin-bottom: 0.5rem;"><svg class="ds-icon ds-icon-lg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><h4 style="margin-top: 0; margin-bottom: 0.375rem;">Loja e Produção Própria (Studio Kustom)</h4><p style="font-size: var(--text-sm); margin: 0;">Opero a minha loja própria de cartas personalizadas, pôsteres, bottons, canecas e colecionáveis na Shopee, com produção interna, avaliação 4.82/5 e rotina estruturada de embalagem e envios para todo o Brasil.</p></div></div>
+<div class="ds-link-cards ds-link-cards--2 ds-keep-with-next"><div class="ds-link-card"><div class="ds-link-card-head"><span class="ds-link-card-icon"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></span><span class="ds-link-card-title">Loja Studio Kustom na Shopee</span></div><p class="ds-link-card-desc">Vitrine oficial com produção própria de cartas, pôsteres, bottons, canecas e colecionáveis (avaliação 4.82/5).</p><a class="ds-link-card-url" href="https://shopee.com.br/shop/1800014599">shopee.com.br/shop/1800014599</a></div><div class="ds-link-card"><div class="ds-link-card-head"><span class="ds-link-card-icon"><svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></span><span class="ds-link-card-title">Site Super Trunfo Balela</span></div><p class="ds-link-card-desc">Versão já publicada para você explorar a experiência do site criado para o canal.</p><a class="ds-link-card-url" href="https://super-trunfo-balela.vercel.app/">super-trunfo-balela.vercel.app</a><div class="ds-link-card-creds"><span class="ds-link-card-creds-lbl">Acesso visitante:</span> <code>visitante_balela@gmail.com | senha: 123456</code></div></div></div></section><section class="ds-section"><h2>2. O que já foi feito para o Balela</h2>
+<p>Antes de pensar em levar a ideia para o Brasil inteiro, o conceito das cartas foi validado na prática durante as gravações presenciais com o Season Pass. Na ocasião, levamos cartões fidelidade com 10 marcos de presença, cartas colecionáveis e adesivos entregues em mãos para os membros presentes. A resposta mostrou que existe demanda real: os fãs guardam as cartas, levam na capinha do celular ou no dia a dia e tratam como item de coleção.</p>
+<p>Em paralelo à parte física, desenvolvi três evoluções de site para o canal: primeiro o Gerador de Cartas (com 6 modelos prontos para corte e produção), depois o Portal Season Pass (com identidade visual escura e roxa, galeria pública e trilha dos 10 marcos) e, por fim, o Site Completo, já com galeria moderada para cartas enviadas pela comunidade e exportação em alta qualidade.</p>
+<div class="ds-gallery ds-gallery--2 ds-keep-with-next"><figure class="ds-gallery-item"><div class="ds-gallery-frame" style="height: 195px;"><img src="assets/resumo-assinatura-recorrente-balela/fa-carta-caio-pendurado.jpg" alt="Fã levando a carta física &quot;Caio Pendurado&quot; no dia a dia" class="ds-gallery-img ds-gallery-img--cover" style="object-position: center 30%;" /></div><figcaption class="ds-gallery-caption">Fã levando a carta física &quot;Caio Pendurado&quot; no dia a dia</figcaption></figure><figure class="ds-gallery-item"><div class="ds-gallery-frame" style="height: 195px;"><img src="assets/resumo-assinatura-recorrente-balela/gravacao-card-1.jpg" alt="Carta colecionável guardada por membro do canal" class="ds-gallery-img ds-gallery-img--cover" style="object-position: center 45%;" /></div><figcaption class="ds-gallery-caption">Carta colecionável guardada por membro do canal</figcaption></figure><figure class="ds-gallery-item"><div class="ds-gallery-frame" style="height: 195px;"><img src="assets/resumo-assinatura-recorrente-balela/gravacao-card-2.jpg" alt="Carta do Caio preservada por fã após a gravação" class="ds-gallery-img ds-gallery-img--cover" style="object-position: center 40%;" /></div><figcaption class="ds-gallery-caption">Carta do Caio preservada por fã após a gravação</figcaption></figure><figure class="ds-gallery-item"><div class="ds-gallery-frame" style="height: 195px;"><img src="assets/resumo-assinatura-recorrente-balela/gravacao-cartao.jpg" alt="Cartão Fidelidade do Season Pass entregue nas gravações" class="ds-gallery-img ds-gallery-img--cover" style="object-position: center center;" /></div><figcaption class="ds-gallery-caption">Cartão Fidelidade do Season Pass entregue nas gravações</figcaption></figure></div></section><section class="ds-section"><h2>3. A Ideia: Das gravações para todo o Brasil</h2>
+<p>Hoje, apenas quem consegue comparecer presencialmente às gravações participa do Season Pass de cartas. A proposta do Balela por Assinatura é abrir essa experiência para qualquer fã do país por meio de um clube oficial de cartas colecionáveis em site próprio do canal, com entregas mensais na casa do assinante. Esse formato funciona como uma frente 100% adicional, sem competir com o clube atual do YouTube e fora das limitações e taxas das plataformas de vídeo.</p>
+<p>Os rascunhos abaixo são apenas representativos, criados somente para ilustrar a ideia de moldura, formato físico e direção criativa inicial da coleção. Tudo isso é um ponto de partida visual para validarmos e definirmos juntos antes de qualquer arte final.</p>
+<div class="ds-gallery ds-gallery--2 ds-keep-with-next"><figure class="ds-gallery-item"><div class="ds-gallery-frame" style="height: 340px; background: #f6f3ee;"><img src="assets/resumo-assinatura-recorrente-balela/sketch-frente-trio.jpg" alt="Sketch representativo da frente (apenas para ilustrar a ideia de moldura e composição)" class="ds-gallery-img ds-gallery-img--contain" /></div><figcaption class="ds-gallery-caption">Sketch representativo da frente (apenas para ilustrar a ideia de moldura e composição)</figcaption></figure><figure class="ds-gallery-item"><div class="ds-gallery-frame" style="height: 340px; background: #f6f3ee;"><img src="assets/resumo-assinatura-recorrente-balela/sketch-verso-balela.jpg" alt="Sketch representativo do verso (referência visual inicial, não é arte final)" class="ds-gallery-img ds-gallery-img--contain" /></div><figcaption class="ds-gallery-caption">Sketch representativo do verso (referência visual inicial, não é arte final)</figcaption></figure></div></section><section class="ds-section"><h2>4. Potencial e Estrutura já Pronta</h2>
+<p>O diferencial desse projeto é que ele não parte do zero. A estrutura tecnológica para gerenciar assinaturas e a operação gráfica para produzir e enviar as cartas já existem e rodam integradas. Isso permite criar uma nova linha de receita recorrente e fortalecer a comunidade do canal sem exigir esforço operacional da equipe do Balela.</p>
+<div class="ds-table-wrap"><table class="ds-table"><thead><tr><th>Frente</th><th>Como funciona na prática</th></tr></thead><tbody><tr><td>Coleção por Temporadas</td><td>Temporada 1 planejada em 3 Atos ao longo de 12 meses (60 cartas numeradas, cartas mosaico que formam panorama e Carta Secreta 61/60), mantendo engajamento contínuo mês a mês.</td></tr><tr><td>Casa Oficial da Coleção</td><td>Site exclusivo com a identidade do Balela reunindo vitrine de assinatura, pacotes especiais, álbum digital interativo das cartas conquistadas, área de rastreio e votação mensal dos fãs para as próximas edições.</td></tr><tr><td>Plataforma Própria e Produção Integradas</td><td>A plataforma própria já em funcionamento, integrada à produção física da Studio Kustom, cuida de gestão de assinantes, pagamentos, controle de estoque por ciclo, impressão profissional das cartas, cálculo de frete, etiquetas, rastreio e atendimento.</td></tr><tr><td>Zero Trabalho Operacional para o Canal</td><td>Toda a rotina técnica, gráfica e logística roda fora do canal. O papel da equipe do Balela fica concentrado em aprovar o direcionamento criativo das artes e divulgar o lançamento nos vídeos e lives.</td></tr></tbody></table></div>
+<div class="ds-gallery ds-gallery--1 ds-keep-with-next"><figure class="ds-gallery-item"><div class="ds-gallery-frame ds-gallery-frame--auto"><img src="assets/resumo-assinatura-recorrente-balela/painel-plataforma.png" alt="Painel operacional da plataforma própria já em funcionamento (gestão de assinantes, estoque, entregas e financeiro)" class="ds-gallery-img ds-gallery-img--contain" /></div><figcaption class="ds-gallery-caption">Painel operacional da plataforma própria já em funcionamento (gestão de assinantes, estoque, entregas e financeiro)</figcaption></figure></div></section>
+    <footer class="ds-footer">
+      <span>Victor Rubinec • Studio Kustom</span>
+      <span>Resumo Executivo • Balela</span>
+    </footer>
+  </main>
+</body>
+</html>
